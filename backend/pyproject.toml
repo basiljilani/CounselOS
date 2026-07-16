@@ -1,0 +1,44 @@
+[project]
+name = "counselos-backend"
+version = "0.1.0"
+description = "CounselOS MVP — grounded, ethical-walled legal retrieval backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic[email]>=2.7",
+    "pydantic-settings>=2.3",
+    "sqlalchemy>=2.0.30",
+    "greenlet>=3.0",
+    "alembic>=1.13",
+    "asyncpg>=0.29",
+    "psycopg[binary]>=3.1",
+    "pgvector>=0.3",
+    "celery>=5.4",
+    "redis>=5.0",
+    "python-multipart>=0.0.9",
+    "pyjwt>=2.8",
+    "passlib[bcrypt]>=1.7.4",
+    "bcrypt<4.1",
+    "sentence-transformers>=3.0",
+    "pymupdf>=1.24",
+    "python-docx>=1.1",
+    "anthropic>=0.34",
+    "httpx>=0.27",
+    "tiktoken>=0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "reportlab>=4.2",   # used by seed.py to generate sample PDFs
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

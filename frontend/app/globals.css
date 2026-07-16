@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens (RGB channels for Tailwind alpha support) ────────────── */
+:root {
+  --bg: 247 248 250; /* app background */
+  --surface: 255 255 255; /* cards / panels */
+  --surface-2: 248 250 252; /* subtle raised */
+  --border: 226 232 240; /* slate-200 */
+  --fg: 15 23 42; /* slate-900 */
+  --muted: 100 116 139; /* slate-500 */
+  --faint: 148 163 184; /* slate-400 */
+  --accent: 209 52 56; /* Outlook/Fluent red (light-mode default, user-customizable) */
+  --accent-fg: 255 255 255;
+  --sidebar: 255 255 255;
+
+  /* data-viz */
+  --chart-primary: 209 52 56; /* answered / donut fill, follows --accent */
+  --chart-noanswer: 245 158 11; /* amber-500 */
+  --chart-track: 226 232 240;
+}
+
+.dark {
+  --bg: 8 11 20; /* near-black navy */
+  --surface: 17 24 39; /* slate-900-ish */
+  --surface-2: 30 41 59; /* slate-800 */
+  --border: 39 51 74;
+  --fg: 226 232 240; /* slate-200 */
+  --muted: 148 163 184; /* slate-400 */
+  --faint: 100 116 139; /* slate-500 */
+  --accent: 96 165 250; /* blue-400 */
+  --accent-fg: 8 11 20;
+  --sidebar: 12 17 28;
+
+  --chart-primary: 96 165 250; /* blue-400 */
+  --chart-noanswer: 251 191 36; /* amber-400 */
+  --chart-track: 39 51 74;
+}
+
+html,
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+/* Smooth theme transition on the big surfaces. */
+body,
+.theme-transition {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 9999px;
+}
